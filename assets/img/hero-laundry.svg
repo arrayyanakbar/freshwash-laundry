@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Ilustrasi latar FreshWash Laundry modern">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#071930"/>
+      <stop offset="50%" stop-color="#0b2545"/>
+      <stop offset="100%" stop-color="#0e7490"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="0.2" cy="0.25" r="0.45">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0.82" cy="0.72" r="0.5">
+      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wave" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#5eead4" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.08"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect width="1600" height="900" fill="url(#glow1)"/>
+  <rect width="1600" height="900" fill="url(#glow2)"/>
+  <!-- Subtle water bubbles -->
+  <circle cx="230" cy="210" r="88" fill="#5eead4" fill-opacity="0.07" stroke="#5eead4" stroke-opacity="0.22" stroke-width="2"/>
+  <circle cx="320" cy="310" r="32" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.2" stroke-width="1.5"/>
+  <circle cx="1340" cy="200" r="115" fill="#38bdf8" fill-opacity="0.07" stroke="#38bdf8" stroke-opacity="0.22" stroke-width="2"/>
+  <circle cx="1220" cy="350" r="46" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1.5"/>
+  <circle cx="1430" cy="540" r="64" fill="#5eead4" fill-opacity="0.06" stroke="#5eead4" stroke-opacity="0.2" stroke-width="2"/>
+  <circle cx="170" cy="640" r="54" fill="#38bdf8" fill-opacity="0.06" stroke="#38bdf8" stroke-opacity="0.2" stroke-width="1.5"/>
+  <circle cx="780" cy="140" r="20" fill="#ffffff" fill-opacity="0.08"/>
+  <circle cx="960" cy="220" r="12" fill="#5eead4" fill-opacity="0.25"/>
+  <circle cx="520" cy="180" r="14" fill="#38bdf8" fill-opacity="0.22"/>
+  <!-- Stylized washing drum rings -->
+  <circle cx="800" cy="450" r="320" fill="none" stroke="#ffffff" stroke-opacity="0.05" stroke-width="2"/>
+  <circle cx="800" cy="450" r="410" fill="none" stroke="#5eead4" stroke-opacity="0.07" stroke-width="1.5" stroke-dasharray="10 14"/>
+  <!-- Flowing bottom waves -->
+  <path d="M0,710 C280,630 560,790 880,710 C1180,635 1400,740 1600,675 L1600,900 L0,900 Z" fill="url(#wave)"/>
+  <path d="M0,780 C320,720 620,845 960,775 C1240,718 1420,810 1600,760 L1600,900 L0,900 Z" fill="#0ea5a4" fill-opacity="0.16"/>
+</svg>
