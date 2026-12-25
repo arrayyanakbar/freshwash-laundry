@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="description" content="Formulir pemesanan online FreshWash Laundry dengan integrasi Google Sheets." />
+        <title>Pemesanan Online — FreshWash Laundry</title>
+        <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+        <!-- Official Start Bootstrap Creative Core CSS (includes Bootstrap)-->
+        <link href="css/styles.css" rel="stylesheet" />
+        <!-- FreshWash Laundry Custom Theme Override-->
+        <link href="css/custom.css" rel="stylesheet" />
+    </head>
+    <body>
+        <!-- Navigation-->
+        <nav class="navbar navbar-expand-lg navbar-light fixed-top py-3 nav-solid" id="mainNav">
+            <div class="container px-4 px-lg-5">
+                <a class="navbar-brand" href="index.html">
+                    <span class="brand-badge" aria-hidden="true"><i class="bi bi-droplet-fill"></i></span>
+                    <span>FreshWash Laundry</span>
+                </a>
+                <button class="navbar-toggler navbar-toggler-right" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Buka menu navigasi">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarResponsive">
+                    <ul class="navbar-nav ms-auto my-2 my-lg-0 align-items-lg-center">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+                        <li class="nav-item"><a class="nav-link" href="index.html#about">Tentang</a></li>
+                        <li class="nav-item"><a class="nav-link" href="layanan.html">Layanan &amp; Harga</a></li>
+                        <li class="nav-item"><a class="nav-link" href="status.html">Cek Status</a></li>
+                        <li class="nav-item"><a class="nav-link" href="index.html#contact">Kontak</a></li>
+                        <li class="nav-item mt-2 mt-lg-0"><a class="nav-link nav-cta text-center active" href="pesanan.html">Pesan Sekarang</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Page Header-->
+        <header class="fw-page-header">
+            <div class="container px-4 px-lg-5">
+                <nav aria-label="breadcrumb" class="mb-2">
+                    <ol class="breadcrumb small mb-0">
+                        <li class="breadcrumb-item"><a href="index.html" class="text-white-50 text-decoration-none">Beranda</a></li>
+                        <li class="breadcrumb-item active text-info" aria-current="page">Pemesanan</li>
+                    </ol>
+                </nav>
+                <h1 class="mb-2">Formulir Pemesanan Laundry</h1>
+                <p class="mb-0">Lengkapi data berikut untuk membuat pesanan. Total biaya dihitung otomatis dan tersimpan di Google Sheets.</p>
+            </div>
+        </header>
+
+        <main class="fw-section fw-bg-soft">
+            <div class="container px-4 px-lg-5">
+                <div id="connectionModeBanner" class="d-none" role="status"></div>
+
+                <div class="row g-4 align-items-start">
+                    <div class="col-lg-7">
+                        <div class="fw-card-panel">
+                            <form id="orderForm" novalidate>
+                                <h2 class="h4 mb-1">Detail Pesanan</h2>
+                                <p class="text-fw-muted small mb-4">Kolom bertanda <span class="text-danger">*</span> wajib diisi.</p>
+
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label for="nama" class="form-label fw-form-label">Nama Lengkap <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control fw-input" id="nama" name="nama" placeholder="Contoh: Siti Rahmawati" required />
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="whatsapp" class="form-label fw-form-label">Nomor WhatsApp <span class="text-danger">*</span></label>
+                                        <input type="tel" class="form-control fw-input" id="whatsapp" name="whatsapp" placeholder="081234567890" required />
+                                        <div class="form-text">Digunakan untuk verifikasi saat Cek Status.</div>
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="alamat" class="form-label fw-form-label">Alamat Lengkap <span class="text-danger">*</span></label>
+                                        <textarea class="form-control fw-input" id="alamat" name="alamat" rows="2" placeholder="Nama jalan, nomor rumah, RT/RW, patokan..." required></textarea>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="layanan" class="form-label fw-form-label">Jenis Layanan <span class="text-danger">*</span></label>
+                                        <select class="form-select fw-input" id="layanan" name="layanan" required>
+                                            <option value="Cuci Setrika" selected>Cuci Setrika — Rp7.000/kg</option>
+                                            <option value="Cuci Kering">Cuci Kering — Rp6.000/kg</option>
+                                            <option value="Setrika Saja">Setrika Saja — Rp5.000/kg</option>
+                                            <option value="Express (Cuci Setrika)">Express (Cuci Setrika) — Rp10.000/kg</option>
+                                            <option value="Bed Cover / Selimut">Bed Cover / Selimut — Rp25.000/pcs</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="berat" class="form-label fw-form-label" id="beratLabel">Perkiraan Berat (kg) <span class="text-danger">*</span></label>
+                                        <input type="number" class="form-control fw-input" id="berat" name="berat" value="3" min="2" step="0.5" required />
+                                        <div class="form-text" id="beratHelp">Minimal 2 kg (boleh desimal, mis. 2.5 kg).</div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="tanggal" class="form-label fw-form-label">Tanggal Pemesanan <span class="text-danger">*</span></label>
+                                        <input type="date" class="form-control fw-input" id="tanggal" name="tanggal" required />
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="catatan" class="form-label fw-form-label">Catatan Tambahan <span class="fw-normal text-fw-muted">(opsional)</span></label>
+                                        <textarea class="form-control fw-input" id="catatan" name="catatan" rows="2" placeholder="Contoh: pisahkan baju putih, pewangi lembut, atau request jemput sore."></textarea>
+                                    </div>
+                                </div>
+
+                                <div id="orderAlert" class="d-none" role="alert"></div>
+
+                                <button type="submit" class="btn btn-primary rounded-pill w-100 mt-4 py-3 fw-bold text-uppercase" id="submitOrderBtn">
+                                    <i class="bi bi-send-fill me-2"></i>Kirim Pesanan
+                                </button>
+                            </form>
+
+                            <div id="orderResultCard" class="d-none">
+                                <div class="text-center mb-4">
+                                    <div class="fw-icon-circle bg-success-subtle text-success mx-auto mb-3">
+                                        <i class="bi bi-check-lg fs-2"></i>
+                                    </div>
+                                    <h2 class="h4 mb-1">Pesanan Berhasil Dibuat!</h2>
+                                    <p class="text-fw-muted small mb-0">Simpan kode pesanan berikut untuk mengecek status cucian Anda.</p>
+                                </div>
+                                <div class="fw-code-box mb-4">
+                                    <div>
+                                        <div class="small text-fw-muted fw-semibold">Kode Pesanan Anda</div>
+                                        <div class="fw-code-value" id="resKode">FW-000000-XXXX</div>
+                                    </div>
+                                    <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3" id="copyCodeBtn">
+                                        <i class="bi bi-clipboard me-1"></i>Salin Kode
+                                    </button>
+                                </div>
+                                <dl class="row small mb-4">
+                                    <dt class="col-5 text-fw-muted">Nama Pelanggan</dt>
+                                    <dd class="col-7 fw-semibold" id="resNama">-</dd>
+                                    <dt class="col-5 text-fw-muted">Layanan</dt>
+                                    <dd class="col-7 fw-semibold" id="resLayanan">-</dd>
+                                    <dt class="col-5 text-fw-muted">Total Estimasi</dt>
+                                    <dd class="col-7 fw-bold text-fw-navy" id="resTotal">-</dd>
+                                    <dt class="col-5 text-fw-muted">Status Awal</dt>
+                                    <dd class="col-7"><span class="badge rounded-pill text-bg-info text-white" id="resStatus">Pesanan Diterima</span></dd>
+                                </dl>
+                                <div class="alert alert-warning small d-none" id="resDemoNote">
+                                    <i class="bi bi-info-circle me-1"></i>
+                                    Data tersimpan sementara di browser (Mode Demo Lokal) karena URL Google Apps Script belum dipasang.
+                                </div>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <a href="status.html" class="btn btn-primary rounded-pill flex-grow-1 fw-bold" id="resCheckLink">
+                                        <i class="bi bi-search me-1"></i>Cek Status Pesanan
+                                    </a>
+                                    <button type="button" class="btn btn-outline-primary rounded-pill flex-grow-1 fw-bold" id="createAnotherOrderBtn">
+                                        Buat Pesanan Lain
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-5">
+                        <aside class="fw-summary-card" aria-label="Ringkasan estimasi biaya">
+                            <div class="d-flex align-items-center justify-content-between mb-3">
+                                <h3 class="h5 mb-0">Ringkasan Estimasi</h3>
+                                <i class="bi bi-receipt fs-4 text-info"></i>
+                            </div>
+                            <div class="fw-summary-row">
+                                <span class="text-white-50">Layanan</span>
+                                <span class="fw-semibold text-end" id="sumLayanan">Cuci Setrika</span>
+                            </div>
+                            <div class="fw-summary-row">
+                                <span class="text-white-50">Tarif Satuan</span>
+                                <span class="fw-semibold" id="sumTarif">Rp7.000 / kg</span>
+                            </div>
+                            <div class="fw-summary-row">
+                                <span class="text-white-50">Jumlah</span>
+                                <span class="fw-semibold" id="sumJumlah">3 kg</span>
+                            </div>
+                            <div class="fw-summary-row">
+                                <span class="text-white-50">Estimasi Selesai</span>
+                                <span class="fw-semibold" id="sumEstimasi">2–3 hari</span>
+                            </div>
+                            <div class="fw-summary-total">
+                                <span class="text-white-50 fw-semibold">Estimasi Total</span>
+                                <span class="amount" id="sumTotal">Rp21.000</span>
+                            </div>
+                            <div class="mt-4 pt-3 border-top border-light border-opacity-25 small text-white-50">
+                                <p class="mb-2"><i class="bi bi-shield-lock me-2 text-info"></i>Total akhir diverifikasi ulang di Google Apps Script.</p>
+                                <p class="mb-0"><i class="bi bi-cash-stack me-2 text-info"></i>Pembayaran saat pengantaran atau pengambilan.</p>
+                            </div>
+                        </aside>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="fw-footer py-4">
+            <div class="container px-4 px-lg-5 text-center small">
+                Copyright &copy; <span id="currentYear">2026</span> - FreshWash Laundry · Template dasar: Start Bootstrap Creative
+            </div>
+        </footer>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="assets/js/config.js"></script>
+        <script src="assets/js/script.js"></script>
+    </body>
+</html>
